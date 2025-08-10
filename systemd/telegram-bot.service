@@ -1,0 +1,20 @@
+[Unit]
+Description=Telegram Bot Service
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=seu-usuario
+Group=seu-usuario
+WorkingDirectory=/home/seu-usuario/teste-bot
+Environment=PATH=/home/seu-usuario/teste-bot/venv/bin
+ExecStart=/home/seu-usuario/teste-bot/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=telegram-bot
+
+[Install]
+WantedBy=multi-user.target 
